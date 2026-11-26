@@ -45,6 +45,18 @@
   }
   document.getElementById('featured').innerHTML = cats.map(featHTML).join('');
 
+  // Square or tall designs (posts, posters) are shown whole: the white card
+  // takes the image's own shape instead of cropping it to a wide frame
+  document.querySelectorAll('.feat-piece img').forEach(function (img) {
+    function fit() {
+      if (img.naturalHeight >= img.naturalWidth * 0.9) {
+        img.parentNode.classList.add('tall');
+        img.parentNode.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+      }
+    }
+    if (img.complete && img.naturalWidth) fit(); else img.addEventListener('load', fit);
+  });
+
   // ── Enquiry form ───────────────────────────────────────────
   var form = document.getElementById('enquiry');
   var err = document.getElementById('form-error');

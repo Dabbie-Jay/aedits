@@ -38,11 +38,24 @@ window.AEDITS_PROJECTS = [
     "images": []
   },
   {
+    "id": "aedits-social-posts",
+    "title": "AEDITS Social Posts",
+    "client": "AEDITS",
+    "category": "social",
+    "featured": true,
+    "year": "2026",
+    "summary": "Social media posts for the AEDITS brand",
+    "description": "",
+    "cover": "images/projects/aedits-social/weekend.jpg",
+    "images": [
+      { "src": "images/projects/aedits-social/october.jpg", "alt": "Happy New Month post for October 2026 with a purple desk calendar" }
+    ]
+  },
+  {
     "id": "sample-social-campaign",
     "title": "[Project name]",
     "client": "[Client]",
     "category": "social",
-    "featured": true,
     "year": "2026",
     "summary": "Launch campaign for Instagram",
     "description": "[Describe the campaign and what it set out to do.]",

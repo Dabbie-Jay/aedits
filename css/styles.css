@@ -127,10 +127,11 @@ h1,h2,h3,.cat-name{font-family:var(--display)}
 .feat-link{display:flex;flex-direction:column;gap:16px;color:var(--text);text-decoration:none}
 .feat-link:hover{color:var(--text)}
 .feat-art{position:relative;display:grid;place-items:center;aspect-ratio:16/11;border-radius:6px;background:var(--c);overflow:hidden}
-.feat-piece{display:block;width:76%;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#FFFFFF;box-shadow:0 18px 36px rgba(0,0,0,.28);transform:rotate(-3deg);transition:transform .5s cubic-bezier(.25,.6,.3,1)}
+.feat-piece{display:block;width:92%;height:88%;border-radius:4px;overflow:hidden;background:#FFFFFF;box-shadow:0 18px 36px rgba(0,0,0,.28);transform:rotate(-3deg);transition:transform .5s cubic-bezier(.25,.6,.3,1)}
 .feat:nth-child(even) .feat-piece{transform:rotate(3deg)}
 .feat-link:hover .feat-piece{transform:rotate(0) scale(1.04)}
 .feat-piece img{width:100%;height:100%;object-fit:cover;display:block}
+.feat-piece.tall{width:auto;height:88%}
 .feat-ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#420080;font-weight:900;font-stretch:115%;font-size:clamp(22px,2.4vw,32px)}
 .feat-ph small{font-size:13px;font-weight:600;font-stretch:100%;color:var(--text-3)}
 .feat-cap{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -163,11 +164,14 @@ a.tile:hover img{transform:scale(1.03)}
 .empty{margin:24px 0 0}
 
 /* services */
-.services{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:start}
-@media (max-width:860px){.services{grid-template-columns:minmax(0,1fr)}}
-.services-intro .h2{margin:14px 0 18px}
-.services-intro > p:last-child{margin:0;max-width:36ch;color:var(--text-3);line-height:1.7}
-.service-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(66,0,128,.18)}
+.services{display:flex;flex-direction:column;align-items:center;gap:clamp(28px,4vw,48px)}
+.services-intro{text-align:center;max-width:640px}
+.services-intro .h2{margin:0 0 16px}
+.services-intro > p:last-child{margin:0 auto;max-width:52ch;color:var(--text-3);line-height:1.7}
+.services-intro strong{display:block;margin-top:6px;color:var(--text);font-weight:700}
+.service-list{list-style:none;margin:0;padding:0;width:100%;max-width:820px}
+/* thin version of the colour bar at the top of the page */
+.service-list::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#420080 0 25%,#ADA701 25% 50%,#D9C7EE 50% 75%,#000000 75% 100%)}
 .service-list li{border-bottom:1px solid rgba(66,0,128,.18)}
 .service-row{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) 28px;align-items:center;gap:14px;padding:24px 8px;cursor:pointer;border-radius:8px;transition:background .3s ease}
 .service-row:hover{background:var(--bg-soft)}
@@ -272,6 +276,10 @@ footer{border-top:2px solid var(--brand-text)}
 .g-item{display:block;padding:0;border:0;background:var(--bg-soft);border-radius:4px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
 .g-item:hover img{transform:scale(1.03)}
+/* posts and posters: show each image whole, at its own shape */
+.gallery-full{align-items:start}
+.gallery-full .g-item{aspect-ratio:auto}
+.gallery-full .g-item img{height:auto}
 .p-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-block:32px;border-top:2px solid var(--line)}
 .p-nav a{display:flex;flex-direction:column;gap:2px;text-decoration:none;max-width:45%}
 .p-nav a span{font-size:14px;color:var(--text-3)}
@@ -330,3 +338,10 @@ footer{border-top:2px solid var(--brand-text)}
 .cat-link.branding:hover,.cat-link.packaging:hover{color:#FFFFFF}
 .cat-link.social:hover{color:#000000}
 .cat-link.print:hover{color:#420080}
+
+/* project pages for posts and posters: centred heading, images below */
+.p-centered .p-head{align-items:center;text-align:center}
+.p-centered .p-meta{justify-content:center}
+.p-centered .p-body{justify-content:center;text-align:center;padding-block:clamp(8px,2vw,24px) clamp(32px,4vw,48px)}
+.p-centered .p-summary{flex:0 1 auto}
+.p-centered .p-desc{flex:0 1 62ch}

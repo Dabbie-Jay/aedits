@@ -10,9 +10,9 @@ window.AEDITS_CONFIG = {
   web3formsKey: 'cbc56e0a-28b2-4906-ab4c-3a9070b1dc30',
 
   // Social links. Leave any of them empty to hide that link.
-  instagram: '',   // e.g. 'https://instagram.com/aedits'
+  instagram: 'https://instagram.com/_kaykay03_',   // e.g. 'https://instagram.com/aedits'
   behance: '',     // e.g. 'https://behance.net/aedits'
-  whatsapp: '',    // e.g. 'https://wa.me/2348000000000'
+  whatsapp: 'https://wa.me/2348140952288',    // e.g. 'https://wa.me/2348000000000'
 
   // Project categories: id is used in data/projects.js, label is what visitors see.
   categories: [

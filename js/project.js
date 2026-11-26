@@ -47,13 +47,6 @@
     ? '<div class="p-cover"><img src="' + esc(p.cover) + '" alt="' + esc(p.title) + ' cover image"></div>'
     : '<div class="p-cover tile ' + A.tileClass(p.category) + '"><span>Project image</span></div>';
 
-  var galleryItems = gallery.slice(p.cover ? 1 : 0);
-  var galleryHTML = galleryItems.map(function (img, n) {
-    var at = n + (p.cover ? 1 : 0);
-    return '<button class="g-item" type="button" data-index="' + at + '" aria-label="View image ' + (at + 1) + ' of ' + gallery.length + (img.alt ? ': ' + esc(img.alt) : '') + '">' +
-      '<img src="' + esc(img.src) + '" alt="' + esc(img.alt) + '" loading="lazy"></button>';
-  }).join('');
-
   var prev = projects[(index - 1 + projects.length) % projects.length];
   var next = projects[(index + 1) % projects.length];
   var navHTML = projects.length > 1
@@ -63,19 +56,42 @@
       '</nav>'
     : '';
 
-  main.innerHTML =
-    '<div class="p-head">' +
-      '<a class="back" href="index.html#work"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All work</a>' +
-      '<h1 class="p-title">' + esc(p.title) + '</h1>' +
-      (meta ? '<dl class="p-meta">' + meta + '</dl>' : '') +
-    '</div>' +
-    (p.cover ? '<button class="g-item" type="button" data-index="0" style="display:block;width:100%;aspect-ratio:auto" aria-label="View cover image full size">' + cover + '</button>' : cover) +
-    '<div class="p-body">' +
-      (p.summary ? '<p class="p-summary">' + esc(p.summary) + '</p>' : '') +
-      '<div class="p-desc">' + paragraphs + '</div>' +
-    '</div>' +
-    (galleryHTML ? '<div class="gallery">' + galleryHTML + '</div>' : '') +
-    navHTML;
+  // A wide cover gets a full-width banner. A square or tall cover (a social
+  // post, a poster) would be cropped badly there, so it joins the gallery grid
+  // beside the other images instead.
+  function render(coverInGrid) {
+    var banner = p.cover && !coverInGrid;
+    var galleryItems = gallery.slice(banner ? 1 : 0);
+    var galleryHTML = galleryItems.map(function (img, n) {
+      var at = n + (banner ? 1 : 0);
+      return '<button class="g-item" type="button" data-index="' + at + '" aria-label="View image ' + (at + 1) + ' of ' + gallery.length + (img.alt ? ': ' + esc(img.alt) : '') + '">' +
+        '<img src="' + esc(img.src) + '" alt="' + esc(img.alt) + '" loading="lazy"></button>';
+    }).join('');
+
+    main.classList.toggle('p-centered', coverInGrid);
+    main.innerHTML =
+      '<div class="p-head">' +
+        '<a class="back" href="index.html#work"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All work</a>' +
+        '<h1 class="p-title">' + esc(p.title) + '</h1>' +
+        (meta ? '<dl class="p-meta">' + meta + '</dl>' : '') +
+      '</div>' +
+      (banner ? '<button class="g-item" type="button" data-index="0" style="display:block;width:100%;aspect-ratio:auto" aria-label="View cover image full size">' + cover + '</button>' : (p.cover ? '' : cover)) +
+      '<div class="p-body">' +
+        (p.summary ? '<p class="p-summary">' + esc(p.summary) + '</p>' : '') +
+        (paragraphs ? '<div class="p-desc">' + paragraphs + '</div>' : '') +
+      '</div>' +
+      (galleryHTML ? '<div class="gallery' + (coverInGrid ? ' gallery-full' : '') + '">' + galleryHTML + '</div>' : '') +
+      navHTML;
+  }
+
+  if (p.cover) {
+    var probe = new Image();
+    probe.onload = function () { render(probe.naturalHeight > probe.naturalWidth * 0.95); };
+    probe.onerror = function () { render(false); };
+    probe.src = p.cover;
+  } else {
+    render(false);
+  }
 
   // ── Lightbox ───────────────────────────────────────────────
   var dlg = document.getElementById('lightbox');
