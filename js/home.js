@@ -17,7 +17,7 @@
     var label = esc(c.label);
     var idx = '<span class="feat-idx">' + ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + cats.length).slice(-2) + '</span>';
     var art = p && p.cover
-      ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">'
+      ? '<img ' + A.thumbAttrs(p.cover) + ' alt="" loading="lazy">'
       : '<span class="feat-ph">' + label + '<small>Project image</small></span>';
     var head = '<span class="feat-cat">' + label + '</span>';
     var all = '<a class="feat-all" href="category.html?c=' + encodeURIComponent(c.id) + '">' +

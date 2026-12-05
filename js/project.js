@@ -65,7 +65,7 @@
     var galleryHTML = galleryItems.map(function (img, n) {
       var at = n + (banner ? 1 : 0);
       return '<button class="g-item" type="button" data-index="' + at + '" aria-label="View image ' + (at + 1) + ' of ' + gallery.length + (img.alt ? ': ' + esc(img.alt) : '') + '">' +
-        '<img src="' + esc(img.src) + '" alt="' + esc(img.alt) + '" loading="lazy"></button>';
+        '<img ' + A.thumbAttrs(img.src) + ' alt="' + esc(img.alt) + '" loading="lazy"></button>';
     }).join('');
 
     main.classList.toggle('p-centered', coverInGrid);
@@ -87,8 +87,11 @@
   if (p.cover) {
     var probe = new Image();
     probe.onload = function () { render(probe.naturalHeight > probe.naturalWidth * 0.95); };
-    probe.onerror = function () { render(false); };
-    probe.src = p.cover;
+    probe.onerror = function () {
+      probe.onerror = function () { render(false); };
+      probe.src = p.cover;
+    };
+    probe.src = A.thumb(p.cover);
   } else {
     render(false);
   }

@@ -31,7 +31,7 @@
 
   function cardHTML(p, i) {
     var tileInner = p.cover
-      ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">'
+      ? '<img ' + A.thumbAttrs(p.cover) + ' alt="" loading="lazy">'
       : '<span>Project image</span>';
     return '<a class="work-card" style="animation-delay:' + (i * 0.08) + 's" href="project.html?id=' + encodeURIComponent(p.id) + '">' +
       '<span class="tile ' + cls + '">' + tileInner + (p === feat ? '<span class="work-badge">Featured</span>' : '') + '</span>' +
