@@ -12,18 +12,6 @@
       });
     },
 
-    // Pages show a small preview from images/thumbs/ where there is one, and
-    // fall back to the full image (new dashboard uploads have no preview)
-    thumb: function (src) {
-      return String(src).replace(/^images\/(projects\/.+\.jpg)$/, 'images/thumbs/$1');
-    },
-
-    thumbAttrs: function (src) {
-      var esc = window.AEDITS.esc;
-      return 'src="' + esc(window.AEDITS.thumb(src)) + '" data-full="' + esc(src) + '" decoding="async" ' +
-        'onerror="this.onerror=null;this.src=this.getAttribute(\'data-full\')"';
-    },
-
     categoryLabel: function (id) {
       var cats = CONFIG.categories || [];
       for (var i = 0; i < cats.length; i++) if (cats[i].id === id) return cats[i].label;

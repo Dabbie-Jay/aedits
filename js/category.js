@@ -31,7 +31,7 @@
 
   function cardHTML(p, i) {
     var tileInner = p.cover
-      ? '<img ' + A.thumbAttrs(p.cover) + ' alt="" loading="lazy">'
+      ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">'
       : '<span>Project image</span>';
     return '<a class="work-card" style="animation-delay:' + (i * 0.08) + 's" href="project.html?id=' + encodeURIComponent(p.id) + '">' +
       '<span class="tile ' + cls + '">' + tileInner + (p === feat ? '<span class="work-badge">Featured</span>' : '') + '</span>' +
@@ -56,7 +56,7 @@
     '<section class="wrap section">' +
       (list.length
         ? '<div class="work-grid">' + list.map(cardHTML).join('') + '</div>'
-        : '') +
+        : '<p class="cat-none">' + esc(cat.label) + ' projects are on the way. Check back soon.</p>') +
       '<nav class="cat-more" aria-label="Other categories"><p class="eyebrow">More work</p><div>' + others + '</div></nav>' +
     '</section>';
 })();
