@@ -56,7 +56,7 @@
     '<section class="wrap section">' +
       (list.length
         ? '<div class="work-grid">' + list.map(cardHTML).join('') + '</div>'
-        : '<p class="cat-none">' + esc(cat.label) + ' projects are on the way. Check back soon.</p>') +
+        : '') +
       '<nav class="cat-more" aria-label="Other categories"><p class="eyebrow">More work</p><div>' + others + '</div></nav>' +
     '</section>';
 })();

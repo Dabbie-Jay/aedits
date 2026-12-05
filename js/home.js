@@ -8,7 +8,6 @@
   // or the tick box in admin.html), shown as large cards in a 2×2 grid. Each
   // card opens the project, and its button opens the page with all that
   // category's work.
-  var empty = document.getElementById('empty');
   var cats = A.config.categories || [];
 
   function featHTML(c, i) {
@@ -24,12 +23,7 @@
     var all = '<a class="feat-all" href="category.html?c=' + encodeURIComponent(c.id) + '">' +
       'See all ' + label + ' work <span class="feat-n">' + total + '</span><span class="feat-arr" aria-hidden="true">→</span></a>';
 
-    if (!p) {
-      return '<article class="feat ' + cls + '">' + head +
-        '<div class="feat-art"><span class="feat-piece">' + art + '</span></div>' +
-        '<div class="feat-cap"><div><strong>Coming soon</strong><span class="feat-sub">' + esc(A.catDesc[c.id] || '') + '</span></div>' + idx + '</div>' +
-        '</article>';
-    }
+    if (!p) return '';
     return '<article class="feat ' + cls + '">' + head +
       '<a class="feat-link" href="project.html?id=' + encodeURIComponent(p.id) + '">' +
         '<span class="feat-art"><span class="feat-piece">' + art + '</span></span>' +
@@ -39,10 +33,6 @@
       '</article>';
   }
 
-  if (!A.projects.length) {
-    empty.hidden = false;
-    empty.textContent = 'New projects are on the way. Check back soon.';
-  }
   document.getElementById('featured').innerHTML = cats.map(featHTML).join('');
 
   // Square or tall designs (posts, posters) are shown whole: the white card
